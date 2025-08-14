@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Oppdragsregistrering - Verdalskrana</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #004080;
+            text-align: center;
+        }
+        form {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+            max-width: 500px;
+            margin: auto;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #004080;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0066cc;
+        }
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #004080;
+            color: white;
+        }
+        .export-button {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .export-button a {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .export-button a:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>Oppdragsregistrering</h1>
+    <form method="POST">
+        <label for="kunde">Kunde</label>
+        <input type="text" name="kunde" required>
+
+        <label for="adresse">Adresse</label>
+        <input type="text" name="adresse" required>
+
+        <label for="dato">Dato</label>
+        <input type="date" name="dato" required>
+
+        <label for="starttid">Starttidspunkt</label>
+        <input type="time" name="starttid" required>
+
+        <label for="sluttid">Sluttidspunkt</label>
+        <input type="time" name="sluttid" required>
+
+        <label for="beskrivelse">Beskrivelse</label>
+        <textarea name="beskrivelse" rows="4" required></textarea>
+
+        <label for="montor">Montør</label>
+        <input type="text" name="montor" required>
+
+        <button type="submit">Registrer oppdrag</button>
+    </form>
+
+    {% if oppdrag %}
+    <table>
+        <tr>
+            <th>Kunde</th>
+            <th>Adresse</th>
+            <th>Dato</th>
+            <th>Starttid</th>
+            <th>Sluttid</th>
+            <th>Beskrivelse</th>
+            <th>Montør</th>
+        </tr>
+        {% for o in oppdrag %}
+        <tr>
+            <td>{{ o.kunde }}</td>
+            <td>{{ o.adresse }}</td>
+            <td>{{ o.dato }}</td>
+            <td>{{ o.starttid }}</td>
+            <td>{{ o.sluttid }}</td>
+            <td>{{ o.beskrivelse }}</td>
+            <td>{{ o.montor }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div class="export-button">
+        <a href="/export">Eksporter til Excel</a>
+    </div>
+    {% endif %}
+</body>
+</html>
